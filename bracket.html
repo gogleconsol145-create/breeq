@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شجرة البطولة — بريق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/main.css">
+  <meta name="theme-color" content="#070b15">
+</head>
+<body>
+  <div class="neon-accent"></div><div class="bg-orb bg-orb-1"></div><div class="bg-orb bg-orb-2"></div><div class="neon-scan"></div>
+  <div class="app">
+    <div class="main-area">
+      <header class="pro-header" id="professionalTopBar">
+        <div class="top-bar-start"><button class="mobile-trigger" onclick="toggleSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button></div>
+        <div class="top-bar-center">
+          <div class="tb-search" id="tbSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.34-4.34"/></svg><input type="text" id="tbSearchInput" placeholder="بحث بالاسم أو الكود..." autocomplete="off"></div>
+          <div class="tb-timestamp" id="tbTimestamp">Last Updated: 1 min ago</div>
+        </div>
+        <div class="top-bar-end">
+          <div class="tb-notif" onclick="toggleNotif()" style="position:relative;cursor:pointer;width:32px;height:32px;display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span id="notifDot" style="position:absolute;top:-1px;right:-1px;min-width:16px;height:16px;border-radius:8px;background:var(--red);display:none;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;padding:0 3px;line-height:16px;"></span></div>
+          <div class="tb-theme" id="themeBtn" onclick="toggleThemeDropdown(event)" title="تغيير الثيم">🌙</div>
+        </div>
+      </header>
+      <div class="main-content" id="page-content">
+        <div class="breadcrumbs"><a href="/">الرئيسية</a> <span class="sep">/</span> <a href="/">البطولات</a> <span class="sep">/</span> <span id="bcTitle">شجرة البطولة</span></div>
+        <div id="loading"><div class="spinner"></div></div>
+        <div id="content" style="display:none;"></div>
+      </div>
+    </div>
+    <aside class="sidebar" id="sidebar">
+      <a href="/" class="sidebar-logo"><img src="/static/images/logo.png" alt="بريق"><span>بريق</span></a>
+      <nav class="sidebar-nav">
+        <a href="/" class="sidebar-link" id="nav-home" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>الرئيسية</a>
+        <a href="/leaderboard.html" class="sidebar-link" id="nav-leaderboard" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>المتصدرون</a>
+        <a href="/rankings.html" class="sidebar-link" id="nav-rankings" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 15L22 7 12 2z"/><path d="M2 7h20"/><path d="M12 22V7"/></svg>التصنيفات</a>
+        <a href="/chat.html" class="sidebar-link" id="nav-chat" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>الدردشة</a>
+        <a href="/profile.html" class="sidebar-link" id="nav-profile" onclick="closeSidebar()" style="display:none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>الملف الشخصي</a>
+        <a href="/dashboard.html" class="sidebar-link" id="nav-dashboard" onclick="closeSidebar()" style="display:none;" data-admin><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>التحكم</a>
+        <div class="sidebar-divider"></div>
+        <a href="/create.html" class="sidebar-link" id="nav-create" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>إنشاء بطولة</a>
+      </nav>
+      <div class="sidebar-user" id="s-user"><div class="sidebar-user-avatar" id="s-avatar">?</div><div class="sidebar-user-info"><div class="sidebar-user-name" id="s-name">زائر</div><div class="sidebar-user-role" id="s-role"></div></div></div>
+      <div style="padding:4px 10px 10px;display:flex;flex-direction:column;gap:2px;" id="s-dropdown">
+        <a href="/login.html" class="sidebar-link" id="s-login" style="font-size:12px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>دخول</a>
+        <button class="sidebar-link" id="s-logout" style="font-size:12px;display:none;width:100%;text-align:start;" onclick="handleLogout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>خروج</button>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <div class="notif-panel" id="notifPanel"><div class="notif-header">الإشعارات</div><div class="notif-list" id="notifList"><div style="padding:16px;text-align:center;color:var(--text4);font-size:12px;">لا توجد إشعارات</div></div></div>
+  </div>
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="/config.js"></script>
+  <script src="/static/js/supabase-init.js"></script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/auth.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/themes.js"></script>
+  <script>
+    setActiveNav('nav-home');
+    const tid = parseInt(new URLSearchParams(window.location.search).get('id')) || 0;
+    const statusMap = { open: 'مفتوحة', running: 'جارية', finished: 'منتهية', locked: 'مغلقة' };
+    const rMap = { 'LB': 'النهائي', 'SF': 'نصف النهائي', 'QF': 'ربع النهائي', 'R16': 'دور الـ16', 'R32': 'دور الـ32', 'R64': 'دور الـ64' };
+    let matchData = [];
+    let participants = [];
+    let tournamentData = null;
+
+    function rn(r) { if (r <= 1) return 'النهائي'; if (r === 2) return 'نصف النهائي'; if (r === 3) return 'ربع النهائي'; if (r <= 5) return 'دور الـ' + Math.pow(2, r); return 'دور ' + r; }
+
+    async function load() {
+      try {
+        const [tRes, pRes, mRes] = await Promise.all([API.tournaments.get(tid), API.tournaments.participants(tid), API.tournaments.matches(tid)]);
+        tournamentData = tRes.data;
+        participants = pRes.data || [];
+        matchData = mRes.data || [];
+        const t = tournamentData;
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('content').style.display = 'block';
+        var bcEl = document.getElementById('bcTitle');
+        if (bcEl) bcEl.textContent = 'شجرة ' + t.title;
+        var canEdit = currentUser && (currentUser.id === t.owner_id || currentUser.role === 'admin');
+        var maxR = matchData.length > 0 ? Math.max.apply(null, matchData.map(function(m){ return m.round; })) : 0;
+        var isRoundRobin = t.format === 'round_robin';
+        var bracketType = isRoundRobin ? 'round_robin' : (t.bracket_type || 'single');
+        var html = `
+          <a href="/tournament.html?id=${tid}" class="back-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg> العودة</a>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap;">
+            <div><h2 style="font-size:18px;font-weight:800;">شجرة البطولة</h2><p style="color:var(--text3);font-size:13px;">${t.title}</p></div>
+            <div style="display:flex;gap:8px;">
+              ${t.status === 'running' && canEdit ? '<button class="btn btn-sm btn-ghost" onclick="location.reload()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> تحديث</button>' : ''}
+              <a href="/tournament.html?id=${tid}" class="btn btn-sm btn-ghost">تفاصيل</a>
+            </div>
+          </div>`;
+        if (isRoundRobin) {
+          html += renderRoundRobin();
+        } else {
+          html += renderBracket(maxR, t);
+        }
+        document.getElementById('content').innerHTML = html;
+        reinitReveal();
+      } catch {
+        document.getElementById('loading').innerHTML = '<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="36" height="36"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6"/><path d="M9 9l6 6"/></svg><p>البطولة غير موجودة</p></div>';
+      }
+    }
+
+    function partName(id) {
+      var p = participants.find(function(x){ return x.id === id; });
+      return p ? p.name : '—';
+    }
+
+    function renderBracket(maxR, t) {
+      var canEdit = currentUser && (currentUser.id === t.owner_id || currentUser.role === 'admin');
+      var rounds = [];
+      for (var r = maxR; r >= 1; r--) {
+        var matches = matchData.filter(function(m){ return m.round === r; }).sort(function(a,b){ return (a.pos||0) - (b.pos||0); });
+        if (matches.length === 0 && r < maxR) continue;
+        rounds.push({ round: r, matches: matches });
+      }
+      if (rounds.length === 0) return '<div class="empty-state"><p>لم تبدأ المباريات بعد</p></div>';
+      var html = '<div class="bracket">';
+      rounds.forEach(function(rd){
+        var isFinal = rd.matches.length === 1;
+        html += '<div class="bcol"><div class="brnd"' + (isFinal ? ' style="justify-content:center;"' : '') + '>' + rn(rd.round) + '</div>';
+        rd.matches.forEach(function(m){
+          var t1 = m.team1_id ? partName(m.team1_id) : '—';
+          var t2 = m.team2_id ? partName(m.team2_id) : '—';
+          var s1 = m.score1 != null ? m.score1 : '';
+          var s2 = m.score2 != null ? m.score2 : '';
+          var w = m.winner_id;
+          var editBtns = '';
+          if (canEdit && t.status === 'running') {
+            editBtns = '<div class="bnode-actions"><button class="btn-icon-sm" onclick="openScoreModal(' + m.id + ',' + m.team1_id + ',' + m.team2_id + ')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button></div>';
+          }
+          html += '<div class="bnode' + (w ? (w === m.team1_id ? ' bnode-winner' : ' bnode-winner2') : '') + '">' +
+            '<div class="bnode-t"><span class="bnode-name' + (w === m.team1_id ? ' winner' : '') + '">' + t1 + '</span><span class="bnode-score">' + s1 + '</span></div>' +
+            '<div class="bnode-b"><span class="bnode-name' + (w === m.team2_id ? ' winner' : '') + '">' + t2 + '</span><span class="bnode-score">' + s2 + '</span></div>' +
+            editBtns + '</div>';
+        });
+        html += '</div>';
+      });
+      html += '</div>';
+      return html;
+    }
+
+    function renderRoundRobin() {
+      var groups = {}, unranked = [];
+      matchData.forEach(function(m){
+        var g = m.group_id || 0;
+        if (!groups[g]) groups[g] = [];
+        groups[g].push(m);
+      });
+      var keys = Object.keys(groups);
+      if (keys.length === 0) return '<div class="empty-state"><p>لم تبدأ المباريات بعد</p></div>';
+      var html = '';
+      keys.forEach(function(gk){
+        var ms = groups[gk].sort(function(a,b){ return (a.pos||0) - (b.pos||0); });
+        html += '<div class="card" style="margin-bottom:16px;"><div class="card-header">' + (keys.length > 1 ? 'مجموعة ' + gk : 'الدوري') + ' <span class="badge badge-ready" style="margin-right:auto;">' + ms.length + ' مباراة</span></div>';
+        html += '<div style="overflow-x:auto;"><table class="rr-table"><thead><tr><th>#</th><th>الفريق 1</th><th>النتيجة</th><th>الفريق 2</th></tr></thead><tbody>';
+        ms.forEach(function(m, i){
+          html += '<tr><td>' + (i + 1) + '</td><td>' + (m.team1_id ? partName(m.team1_id) : '—') + '</td><td class="rr-score">' + (m.score1 != null ? m.score1 : '-') + ' : ' + (m.score2 != null ? m.score2 : '-') + '</td><td>' + (m.team2_id ? partName(m.team2_id) : '—') + '</td></tr>';
+        });
+        html += '</tbody></table></div></div>';
+      });
+      return html;
+    }
+
+    function openScoreModal(mid, t1id, t2id) {
+      var m = matchData.find(function(x){ return x.id === mid; });
+      if (!m) return;
+      var html = '<h3 style="margin-bottom:16px;">تحديث النتيجة</h3>' +
+        '<div class="form-group"><label class="form-label">' + (m.team1_id ? partName(m.team1_id) : '—') + '</label><input type="number" class="form-input" id="score1" value="' + (m.score1 != null ? m.score1 : '') + '" min="0"></div>' +
+        '<div class="form-group"><label class="form-label">' + (m.team2_id ? partName(m.team2_id) : '—') + '</label><input type="number" class="form-input" id="score2" value="' + (m.score2 != null ? m.score2 : '') + '" min="0"></div>' +
+        '<div style="display:flex;gap:8px;margin-top:16px;"><button class="btn btn-purple btn-full" onclick="submitScore(' + mid + ')">حفظ</button><button class="btn btn-ghost btn-full" onclick="closeModal()">إلغاء</button></div>';
+      showModal(html);
+    }
+
+    async function submitScore(mid) {
+      var s1 = parseInt(document.getElementById('score1').value) || 0;
+      var s2 = parseInt(document.getElementById('score2').value) || 0;
+      try { await API.tournaments.updateMatch(tid, mid, { score1: s1, score2: s2 }); closeModal(); load(); } catch(e) { showError(e.message); }
+    }
+
+    checkAuth().then(function(u){
+      if(u){ var pl=document.getElementById('nav-profile'); if(pl)pl.style.display='flex'; }
+      if(u&&u.role==='admin'){ var el=document.querySelector('[data-admin]'); if(el)el.style.display='flex'; }
+      if(u){ updateNotifCount(); setInterval(updateNotifCount,10000); }
+      load();
+    });
+    var lastNotifCount=0;
+    function toggleNotif(){ var p=document.getElementById('notifPanel'); var showing=p.style.display==='block'; if(showing){p.style.display='none';if(currentUser)API.notifications.read();}else{p.style.display='block';loadNotif();updateNotifCount();if(currentUser)API.notifications.read();}}
+    function loadNotif(){var list=document.getElementById('notifList');list.innerHTML='<div class="spinner" style="margin:16px auto;"></div>';Promise.all([API.activities.list(),currentUser?API.notifications.list():{data:[],unread:0}]).then(function(results){var acts=(results[0].data||[]).slice(0,5).map(function(a){var icons={created:'🏆',joined:'👥',started:'🎮',scored:'⚡',finished:'🎉'};return '<div style="display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--glass-border);font-size:12px;"><span>'+icons[a.action]||'📌'+'</span><div style="flex:1;"><div style="font-weight:600;">'+a.username+'</div><div style="color:var(--text3);font-size:11px;">'+(a.detail||a.action)+'</div></div></div>';});var notifs=(results[1].data||[]).slice(0,5).map(function(n){return '<div style="display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--glass-border);font-size:12px;'+(n.is_read===0?'background:var(--blue-dim);':'')+'"><span>'+(n.type==='dm'?'💬':'📌')+'</span><div style="flex:1;"><div style="font-weight:600;">'+(n.from_username||'')+'</div><div style="color:var(--text3);font-size:11px;">'+n.message+'</div></div></div>';});var all=notifs.concat(acts);if(all.length===0){list.innerHTML='<div style="padding:16px;text-align:center;color:var(--text4);font-size:12px;">لا توجد إشعارات</div>';return;}list.innerHTML=all.join('');}).catch(function(){list.innerHTML='<div style="padding:16px;text-align:center;color:var(--text4);font-size:12px;">خطأ في التحميل</div>';});}
+    function updateNotifCount(){if(!currentUser)return;API.notifications.list().then(function(r){var c=r.unread||0;var dot=document.getElementById('notifDot');if(c>0){dot.style.display='flex';dot.textContent=c>99?'99+':c;}else{dot.style.display='none';}}).catch(function(){});}
+    document.addEventListener('click',function(e){var p=document.getElementById('notifPanel');if(p&&!e.target.closest('.tb-notif')&&!e.target.closest('#notifPanel'))p.style.display='none';});
+  </script>
+</body>
+</html>

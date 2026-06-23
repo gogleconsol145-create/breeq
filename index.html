@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>استكشف — بريق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/main.css">
+  <meta name="theme-color" content="#070b15">
+</head>
+<body>
+
+  <div class="neon-accent"></div>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="neon-scan"></div>
+  <div class="app">
+    <div class="main-area">
+      <header class="pro-header" id="professionalTopBar">
+        <div class="top-bar-start">
+          <button class="mobile-trigger" onclick="toggleSidebar()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="top-bar-center">
+          <div class="tb-search" id="tbSearch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.34-4.34"/></svg>
+            <input type="text" id="tbSearchInput" placeholder="بحث بالاسم أو الكود..." autocomplete="off" onfocus="showSearchSuggestions(this)" oninput="showSearchSuggestions(this)">
+          </div>
+          <div class="tb-timestamp" id="tbTimestamp">Last Updated: 1 min ago</div>
+        </div>
+        <div class="top-bar-end">
+          <div class="tb-notif" onclick="toggleNotif()" style="position:relative;cursor:pointer;width:32px;height:32px;display:flex;align-items:center;justify-content:center;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="notifDot" style="position:absolute;top:-1px;right:-1px;min-width:16px;height:16px;border-radius:8px;background:var(--red);display:none;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;padding:0 3px;line-height:16px;"></span>
+          </div>
+          <div class="tb-theme" id="themeBtn" onclick="toggleThemeDropdown(event)" title="تغيير الثيم">🌙</div>
+        </div>
+      </header>
+      <div class="main-content" id="page-content">
+        <div class="breadcrumbs"><a href="/">الرئيسية</a> <span class="sep">/</span> <span>استكشف</span></div>
+        <div class="explore-layout">
+          <div class="explore-main">
+            <h1 class="explore-title">استكشف البطولات</h1>
+            <div class="filter-bar">
+              <button class="filter-btn active" data-f="all" onclick="setFilter('all',this)">كل</button>
+              <button class="filter-btn" data-f="open" onclick="setFilter('open',this)">المفتوحة</button>
+              <button class="filter-btn" data-f="running" onclick="setFilter('running',this)">الجارية</button>
+              <button class="filter-btn" data-f="finished" onclick="setFilter('finished',this)">منتهية</button>
+            </div>
+            <div id="loading" style="padding:40px 0;"><div class="spinner"></div></div>
+            <div id="grid" class="tournament-grid" style="display:none;"></div>
+            <div id="empty" class="empty-state" style="display:none;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/></svg>
+              <p>لا توجد بطولات</p>
+            </div>
+          </div>
+          <div class="explore-side">
+            <div class="lb-panel">
+              <div class="lb-panel-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>
+                المتصدرون
+              </div>
+              <div class="lb-panel-list" id="lbList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="sidebar" id="sidebar">
+      <a href="/" class="sidebar-logo"><img src="/static/images/logo.png" alt="بريق"><span>بريق</span></a>
+      <nav class="sidebar-nav">
+        <a href="/" class="sidebar-link active" id="nav-home" onclick="closeSidebar()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          الرئيسية
+        </a>
+        <a href="/leaderboard.html" class="sidebar-link" id="nav-leaderboard" onclick="closeSidebar()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>
+          المتصدرون
+        </a>
+        <a href="/rankings.html" class="sidebar-link" id="nav-rankings" onclick="closeSidebar()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 15L22 7 12 2z"/><path d="M2 7h20"/><path d="M12 22V7"/></svg>
+          التصنيفات
+        </a>
+        <a href="/chat.html" class="sidebar-link" id="nav-chat" onclick="closeSidebar()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          الدردشة
+        </a>
+        <a href="/profile.html" class="sidebar-link" id="nav-profile" onclick="closeSidebar()" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          الملف الشخصي
+        </a>
+        <a href="/dashboard.html" class="sidebar-link" id="nav-dashboard" onclick="closeSidebar()" style="display:none;" data-admin>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          التحكم
+          <span class="nav-badge" id="navDashboardBadge">3</span>
+        </a>
+        <div class="sidebar-divider"></div>
+        <a href="/create.html" class="sidebar-link" id="nav-create" onclick="closeSidebar()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          إنشاء بطولة
+        </a>
+      </nav>
+      <div class="sidebar-user" id="s-user">
+        <div class="sidebar-user-avatar" id="s-avatar">?</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="s-name">زائر</div>
+          <div class="sidebar-user-role" id="s-role"></div>
+        </div>
+      </div>
+      <div style="padding:4px 10px 10px;display:flex;flex-direction:column;gap:2px;" id="s-dropdown">
+        <a href="/login.html" class="sidebar-link" id="s-login" style="font-size:12px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          دخول
+        </a>
+        <button class="sidebar-link" id="s-logout" style="font-size:12px;display:none;width:100%;text-align:start;" onclick="handleLogout()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          خروج
+        </button>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <div class="notif-panel" id="notifPanel">
+      <div class="notif-header">الإشعارات</div>
+      <div class="notif-list" id="notifList"><div style="padding:16px;text-align:center;color:var(--text4);font-size:12px;">لا توجد إشعارات</div></div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="/config.js"></script>
+  <script src="/static/js/supabase-init.js"></script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/auth.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/tour.js"></script>
+  <script src="/static/js/themes.js"></script>
+  <script>
+    checkAuth().then(function(u){
+      if(u){ var pl=document.getElementById('nav-profile'); if(pl)pl.style.display='flex'; }
+      if(u&&u.role==='admin'){ var el=document.querySelector('[data-admin]'); if(el)el.style.display='flex'; }
+      if (u) {
+        updateNotifCount(); setInterval(updateNotifCount, 10000);
+        if (!localStorage.getItem('bariq-tour-done') && localStorage.getItem('bariq-just-logged')) {
+          localStorage.removeItem('bariq-just-logged');
+          setTimeout(function(){ window.startAppTour(); }, 600);
+        }
+      }
+    });
+    var lastNotifCount = 0;
+    function toggleNotif(){ var p=document.getElementById('notifPanel'); var showing = p.style.display==='block'; if (showing) { p.style.display='none'; if (currentUser) API.notifications.read(); } else { p.style.display='block'; loadNotif(); updateNotifCount(); if (currentUser) API.notifications.read(); } }
+    function loadNotif(){ var list=document.getElementById('notifList'); list.innerHTML='<div class="spinner" style="margin:16px auto;"></div>'; Promise.all([API.activities.list(), currentUser ? API.notifications.list() : {data:[],unread:0}]).then(function(results){ var acts=(results[0].data||[]).slice(0,5).map(function(a){ var icons={created:'🏆',joined:'👥',started:'🎮',scored:'⚡',finished:'🎉'}; var icon=icons[a.action]||'📌'; return '<div style="display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--glass-border);font-size:12px;"><span>'+icon+'</span><div style="flex:1;"><div style="font-weight:600;">'+a.username+'</div><div style="color:var(--text3);font-size:11px;">'+(a.detail||a.action)+'</div></div></div>'; }); var notifs=(results[1].data||[]).slice(0,5).map(function(n){ var icon = n.type === 'dm' ? '💬' : '📌'; var link = n.link ? 'onclick="window.location.href=\''+n.link+'\'" style="cursor:pointer;"' : ''; return '<div '+link+' style="display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--glass-border);font-size:12px;'+(n.is_read===0?'background:var(--blue-dim);':'')+'"><span>'+icon+'</span><div style="flex:1;"><div style="font-weight:600;">'+(n.from_username||'')+'</div><div style="color:var(--text3);font-size:11px;">'+n.message+'</div></div></div>'; }); var all = notifs.concat(acts); if (all.length===0) { list.innerHTML='<div style="padding:16px;text-align:center;color:var(--text4);font-size:12px;">لا توجد إشعارات</div>'; return; } list.innerHTML=all.join(''); }).catch(function(){ list.innerHTML='<div style="padding:16px;text-align:center;color:var(--text4);font-size:12px;">خطأ في التحميل</div>'; }); }
+    function updateNotifCount(){ if (!currentUser) return; API.notifications.list().then(function(r){ var c = r.unread || 0; var dot = document.getElementById('notifDot'); if (c > 0) { dot.style.display = 'flex'; dot.textContent = c > 99 ? '99+' : c; } else { dot.style.display = 'none'; } if (c !== lastNotifCount && c > lastNotifCount && lastNotifCount !== 0) { var diffs = []; (r.data||[]).forEach(function(n){ if (n.is_read === 0 && n.type === 'dm') diffs.push(n.message); }); if (diffs.length > 0) showToast(diffs[diffs.length-1], 'info'); } lastNotifCount = c; }).catch(function(){}); }
+    document.addEventListener('click',function(e){ var p=document.getElementById('notifPanel'); if(p&&!e.target.closest('.tb-notif')&&!e.target.closest('#notifPanel')) p.style.display='none'; });
+
+    let allData = [];
+    let curFilter = 'all';
+    const statusMap = { open: 'مفتوحة', running: 'جارية', finished: 'منتهية', locked: 'مغلقة' };
+
+    function render(list){
+      const grid=document.getElementById('grid'), empty=document.getElementById('empty');
+      if(list.length===0){ grid.style.display='none'; empty.style.display='flex'; return; }
+      grid.style.display='grid'; empty.style.display='none';
+      grid.innerHTML=list.map(t=>{
+        const prize=formatPrize(t.prize), s=t.status;
+        const joinHtml=s==='open'?'<button class="tcard-join-btn" onclick="event.stopPropagation();event.preventDefault();joinTournament('+t.id+',this)">انضم الآن</button>':'';
+        return '<a href="/tournament.html?id='+t.id+'" class="tcard status-'+s+'"><span class="badge badge-'+s+' tcard-status-tag">'+(statusMap[s]||s)+'</span><div class="tcard-body"><div class="tcard-game-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/></svg></div><div class="tcard-game-name">'+(t.game||'')+'</div><div class="tcard-title">'+t.title+(t.code?' <span style="font-family:monospace;font-size:13px;font-weight:700;color:#ff3366;background:rgba(255,51,102,0.1);padding:1px 7px;border-radius:5px;margin-right:5px;border:1px solid rgba(255,51,102,0.15);">كود البحث #'+t.code+'</span>':'')+'</div><div class="tcard-meta"><div class="tcard-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>'+prize+'</div><div class="tcard-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>'+(t.team_size||1)+'×'+t.max_teams+'</div></div><div class="tcard-actions">'+joinHtml+'</div></div></a>';
+      }).join('');
+      reinitReveal();
+    }
+
+    function setFilter(f,btn){ curFilter=f; document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); applyFilter(); }
+    function applyFilter(){ let list=allData; if(curFilter!=='all') list=list.filter(t=>t.status===curFilter); render(list); }
+
+    async function loadLB(){ try { var res=await API.leaderboard.list(); var entries=res.data||[]; var el=document.getElementById('lbList'); if(!el) return; if(entries.length===0){ el.innerHTML='<div style="padding:14px;text-align:center;color:var(--text4);font-size:11px;">لا يوجد متصدرون بعد</div>'; return; } el.innerHTML=entries.slice(0,5).map(function(e,i){ var rc=e.rank<=3?'lb-rank-'+e.rank:''; return '<div class="lb-p-row"><span class="lb-p-rank '+rc+'">'+e.rank+'</span><span class="lb-p-name">'+e.name+'</span></div>'; }).join(''); } catch {} }
+
+    async function load(){ try { var res=await API.tournaments.list(); allData=res.data||[]; document.getElementById('loading').style.display='none'; render(allData); } catch { document.getElementById('loading').innerHTML='<p class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6"/><path d="M9 9l6 6"/></svg>خطأ في التحميل</p>'; } loadLB(); }
+
+    async function joinTournament(id,btn){ btn.disabled=true; btn.textContent='...'; try { await API.tournaments.join(id); btn.textContent='✓'; btn.classList.add('joined'); } catch(e){ btn.textContent=e.message||'خطأ'; setTimeout(()=>{ btn.textContent='انضم الآن'; btn.disabled=false; },2000); } }
+
+    var _searchEl=document.getElementById('tbSearchInput');
+    _searchEl.addEventListener('input',function(){ const q=this.value.trim(); if(!q){ applyFilter(); return; } clearTimeout(window._searchTimer); window._searchTimer=setTimeout(async()=>{ saveSearch(q); try { const res=await API.search(q); let list=(res.data||[]); if(curFilter!=='all') list=list.filter(t=>t.status===curFilter); render(list); } catch {} },250); });
+    _searchEl.addEventListener('keydown',function(e){ if(e.key==='Enter'&&this.value.trim()) saveSearch(this.value.trim()); });
+
+    load();
+  </script>
+</body>
+</html>

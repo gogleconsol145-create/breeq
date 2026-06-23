@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الملف الشخصي — بريق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/main.css">
+  <meta name="theme-color" content="#070b15">
+</head>
+<body>
+  <div class="neon-accent"></div><div class="bg-orb bg-orb-1"></div><div class="bg-orb bg-orb-2"></div><div class="neon-scan"></div>
+  <div class="app">
+    <div class="main-area">
+      <header class="pro-header" id="professionalTopBar">
+        <div class="top-bar-start"><button class="mobile-trigger" onclick="toggleSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button></div>
+        <div class="top-bar-center">
+          <div class="tb-search" id="tbSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.34-4.34"/></svg><input type="text" id="tbSearchInput" placeholder="بحث بالاسم أو الكود..." autocomplete="off"></div>
+          <div class="tb-timestamp" id="tbTimestamp">Last Updated: 1 min ago</div>
+        </div>
+        <div class="top-bar-end">
+          <div class="tb-notif" onclick="toggleNotif()" style="position:relative;cursor:pointer;width:32px;height:32px;display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span id="notifDot" style="position:absolute;top:-1px;right:-1px;min-width:16px;height:16px;border-radius:8px;background:var(--red);display:none;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;padding:0 3px;line-height:16px;"></span></div>
+          <div class="tb-theme" id="themeBtn" onclick="toggleThemeDropdown(event)" title="تغيير الثيم">🌙</div>
+        </div>
+      </header>
+      <div class="main-content" id="page-content">
+        <div class="breadcrumbs"><a href="/">الرئيسية</a> <span class="sep">/</span> <span>الملف الشخصي</span></div>
+        <div id="loading"><div class="spinner"></div></div>
+        <div id="content" style="display:none;">
+          <div class="card" style="text-align:center;padding:32px;">
+            <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--blue));margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;" id="pfAvatar">?</div>
+            <h2 class="h2" id="pfName">-</h2>
+            <p class="body-sm" id="pfDisplayName" style="color:var(--text3);margin-bottom:4px;">-</p>
+            <p class="body-sm" id="pfEmail" style="margin-bottom:16px;">-</p>
+            <div class="grid grid-3" style="margin-bottom:16px;max-width:400px;margin-left:auto;margin-right:auto;">
+              <div class="card"><div class="card-header">بطولاتي</div><div class="stat-value" style="color:var(--blue);font-size:20px;" id="pfTournaments">0</div></div>
+              <div class="card"><div class="card-header">فوز</div><div class="stat-value" style="color:var(--green);font-size:20px;" id="pfWins">0</div></div>
+              <div class="card"><div class="card-header">الدور</div><div class="stat-value" style="font-size:16px;font-weight:700;" id="pfRole">player</div></div>
+            </div>
+            <div style="margin-top:8px;text-align:right;" id="pfBadgesSection">
+              <div style="font-size:11px;color:var(--text4);font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px;justify-content:center;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><path d="M12 2L2 7l10 15L22 7 12 2z"/></svg>
+                الشارات <span id="pfBadgeCount" style="color:var(--red);font-size:13px;"></span>
+              </div>
+              <div id="pfBadgesList" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;"></div>
+            </div>
+          </div>
+          <div class="card" style="max-width:400px;margin-top:20px;">
+            <h3 style="font-size:14px;font-weight:700;margin-bottom:16px;">تغيير الاسم</h3>
+            <form id="displayNameForm" onsubmit="return changeDisplayName(event)" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;gap:8px;">
+                <input type="text" class="form-input" id="dnameNew" placeholder="الاسم الذي يظهر للجميع" required style="flex:1;">
+                <button type="submit" class="btn btn-gold" id="dnameBtn">حفظ</button>
+              </div>
+              <div id="dnameError" style="color:var(--red);font-size:12px;display:none;"></div>
+            </form>
+          </div>
+          <div class="card" style="max-width:400px;margin-top:20px;">
+            <h3 style="font-size:14px;font-weight:700;margin-bottom:16px;">تغيير اسم المستخدم (اليوزر)</h3>
+            <form id="nameForm" onsubmit="return changeName(event)" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;gap:8px;">
+                <input type="text" class="form-input" id="unameNew" placeholder="الاسم الجديد" minlength="3" maxlength="30" required style="flex:1;" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_]/g,'')">
+                <button type="submit" class="btn btn-gold" id="nameBtn">حفظ</button>
+              </div>
+              <div id="nameError" style="color:var(--red);font-size:12px;display:none;"></div>
+            </form>
+          </div>
+          <div class="card" style="max-width:400px;margin-top:20px;">
+            <h3 style="font-size:14px;font-weight:700;margin-bottom:16px;">تغيير كلمة المرور</h3>
+            <form id="pwForm" onsubmit="return changePw(event)" style="display:flex;flex-direction:column;gap:12px;">
+              <input type="password" class="form-input" id="pwOld" placeholder="كلمة المرور الحالية" required>
+              <input type="password" class="form-input" id="pwNew" placeholder="كلمة المرور الجديدة" minlength="6" required>
+              <button type="submit" class="btn btn-gold btn-full" id="pwBtn">تحديث كلمة المرور</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="sidebar" id="sidebar"><a href="/" class="sidebar-logo"><img src="/static/images/logo.png" alt="بريق"><span>بريق</span></a><nav class="sidebar-nav"><a href="/" class="sidebar-link" id="nav-home" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>الرئيسية</a><a href="/leaderboard.html" class="sidebar-link" id="nav-leaderboard" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>المتصدرون</a><a href="/rankings.html" class="sidebar-link" id="nav-rankings" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 15L22 7 12 2z"/><path d="M2 7h20"/><path d="M12 22V7"/></svg>التصنيفات</a><a href="/chat.html" class="sidebar-link" id="nav-chat" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>الدردشة</a><a href="/profile.html" class="sidebar-link" id="nav-profile" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>الملف الشخصي</a><a href="/dashboard.html" class="sidebar-link" id="nav-dashboard" onclick="closeSidebar()" style="display:none;" data-admin><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>التحكم</a><div class="sidebar-divider"></div><a href="/create.html" class="sidebar-link" id="nav-create" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>إنشاء بطولة</a></nav><div class="sidebar-user" id="s-user"><div class="sidebar-user-avatar" id="s-avatar">?</div><div class="sidebar-user-info"><div class="sidebar-user-name" id="s-name">زائر</div><div class="sidebar-user-role" id="s-role"></div></div></div><div style="padding:4px 10px 10px;display:flex;flex-direction:column;gap:2px;" id="s-dropdown"><a href="/login.html" class="sidebar-link" id="s-login" style="font-size:12px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>دخول</a><button class="sidebar-link" id="s-logout" style="font-size:12px;display:none;width:100%;text-align:start;" onclick="handleLogout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>خروج</button></div></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <div class="notif-panel" id="notifPanel"><div class="notif-header">الإشعارات</div><div class="notif-list" id="notifList"><div style="padding:16px;text-align:center;color:var(--text4);font-size:12px;">لا توجد إشعارات</div></div></div>
+  </div>
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="/config.js"></script>
+  <script src="/static/js/supabase-init.js"></script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/auth.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/themes.js"></script>
+  <script>
+    setActiveNav('nav-profile');
+    var BADGE_ICONS = {
+      'trophy': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M6 9H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2"/><path d="M18 9h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2"/><path d="M12 15v4"/><path d="M8 21h8"/><path d="M6 9h12"/><path d="M6 9c0 4 2.5 7 6 8 3.5-1 6-4 6-8"/></svg>',
+      'star': '<svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+      'crown': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M2 19h20"/><path d="M2 5l5 10 5-7 5 7 5-10"/></svg>',
+      'shield': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+      'target': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+      'lightning': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+      'diamond': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M12 2L2 7l10 15L22 7 12 2z"/><path d="M2 7h20"/><path d="M12 22V7"/></svg>'
+    };
+    async function load(){
+      try {
+        var r = await API.profile.get();
+        var u = r.user, s = r.stats, badges = r.badges || [];
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('content').style.display = 'block';
+        document.getElementById('pfAvatar').textContent = u.username.charAt(0).toUpperCase();
+        document.getElementById('pfName').textContent = u.display_name || u.username;
+        document.getElementById('pfDisplayName').textContent = '@' + u.username;
+        document.getElementById('pfEmail').textContent = u.email;
+        document.getElementById('pfTournaments').textContent = s.tournaments;
+        document.getElementById('pfWins').textContent = s.wins;
+        document.getElementById('pfRole').textContent = u.role === 'admin' ? 'مدير' : 'لاعب';
+        var list = document.getElementById('pfBadgesList');
+        var countEl = document.getElementById('pfBadgeCount');
+        if (badges.length === 0) {
+          list.innerHTML = '<span style="font-size:12px;color:var(--text4);">لا توجد شارات بعد</span>';
+          if(countEl) countEl.textContent = '(0)';
+        } else {
+          if(countEl) countEl.textContent = '(' + badges.length + ')';
+          list.innerHTML = badges.map(function(b){
+            var icon = BADGE_ICONS[b.icon] || BADGE_ICONS['trophy'];
+            var colors = {trophy:'#ff6600',star:'#f59e0b',crown:'#ef4444',shield:'#3b82f6',target:'#22c55e',lightning:'#a855f7',diamond:'#06b6d4'};
+            var color = colors[b.icon] || '#ff6600';
+            return '<span style="display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:var(--radius-sm);background:' + color.replace(')',',0.1)') + ';border:1px solid ' + color.replace(')',',0.15)') + ';font-size:11px;font-weight:700;color:' + color + ';box-shadow:0 0 12px ' + color.replace(')',',0.08)') + ';">' + icon + ' ' + b.name + '</span>';
+          }).join('');
+        }
+      } catch { document.getElementById('loading').innerHTML = '<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="36" height="36"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6"/><path d="M9 9l6 6"/></svg><p>خطأ في تحميل الملف الشخصي</p></div>'; }
+    }
+    async function changeDisplayName(e) {
+      e.preventDefault();
+      var btn = document.getElementById('dnameBtn');
+      var errEl = document.getElementById('dnameError');
+      var name = document.getElementById('dnameNew').value.trim();
+      if (!name) { errEl.textContent = 'الاسم لا يمكن أن يكون فارغاً'; errEl.style.display='block'; return false; }
+      btn.disabled = true; btn.textContent = 'جاري...'; errEl.style.display='none';
+      try {
+        await API.users.updateDisplayName(name);
+        if (typeof currentUser !== 'undefined' && currentUser) currentUser.display_name = name;
+        if (typeof updateUI === 'function') updateUI();
+        document.getElementById('pfName').textContent = name;
+        document.getElementById('dnameNew').value = '';
+        showSuccess('تم تغيير الاسم بنجاح');
+      } catch(e) { errEl.textContent = e.message; errEl.style.display='block'; }
+      btn.disabled = false; btn.textContent = 'حفظ';
+      return false;
+    }
+    async function changeName(e) {
+      e.preventDefault();
+      var btn = document.getElementById('nameBtn');
+      var errEl = document.getElementById('nameError');
+      var newName = document.getElementById('unameNew').value.trim().toLowerCase();
+      if (!newName || newName.length < 3) { errEl.textContent = 'الاسم يجب أن يكون 3 أحرف على الأقل'; errEl.style.display='block'; return false; }
+      if (!/^[a-z][a-z0-9_]*$/.test(newName)) { errEl.textContent = 'فقط أحرف إنجليزية صغيرة وأرقام و _'; errEl.style.display='block'; btn.disabled = false; btn.textContent = 'حفظ'; return false; }
+      btn.disabled = true; btn.textContent = 'جاري...'; errEl.style.display='none';
+      try {
+        await API.users.updateUsername(newName);
+        if (typeof currentUser !== 'undefined' && currentUser) currentUser.username = newName;
+        if (typeof updateUI === 'function') updateUI();
+        showSuccess('تم تغيير اسم المستخدم بنجاح');
+        document.getElementById('pfDisplayName').textContent = '@' + newName;
+        document.getElementById('pfAvatar').textContent = newName.charAt(0).toUpperCase();
+        document.getElementById('unameNew').value = '';
+      } catch(e) { errEl.textContent = e.message; errEl.style.display='block'; }
+      btn.disabled = false; btn.textContent = 'حفظ';
+      return false;
+    }
+    async function changePw(e) {
+      e.preventDefault();
+      var btn = document.getElementById('pwBtn');
+      btn.disabled = true; btn.textContent = 'جاري...';
+      try {
+        await API.auth.password({old_password: document.getElementById('pwOld').value, new_password: document.getElementById('pwNew').value});
+        showSuccess('تم تغيير كلمة المرور بنجاح');
+        document.getElementById('pwForm').reset();
+      } catch(e) { showError(e.message); }
+      btn.disabled = false; btn.textContent = 'تحديث كلمة المرور';
+      return false;
+    }
+    checkAuth().then(function(u){
+      if(u){ var pl=document.getElementById('nav-profile'); if(pl)pl.style.display='flex'; }
+      if(u&&u.role==='admin'){ var el=document.querySelector('[data-admin]'); if(el)el.style.display='flex'; }
+      if(u){ updateNotifCount(); setInterval(updateNotifCount,10000); }
+      if (!u) { window.location.href = '/login.html'; return; }
+      load();
+    });
+    var lastNotifCount=0;
+    function toggleNotif(){ var p=document.getElementById('notifPanel'); var showing=p.style.display==='block'; if(showing){p.style.display='none';if(currentUser)API.notifications.read();}else{p.style.display='block';loadNotif();updateNotifCount();if(currentUser)API.notifications.read();}}
+    function loadNotif(){var list=document.getElementById('notifList');list.innerHTML='<div class="spinner" style="margin:16px auto;"></div>';Promise.all([API.activities.list(),currentUser?API.notifications.list():{data:[],unread:0}]).then(function(results){var acts=(results[0].data||[]).slice(0,5).map(function(a){var icons={created:'🏆',joined:'👥',started:'🎮',scored:'⚡',finished:'🎉'};return '<div style="display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--glass-border);font-size:12px;"><span>'+icons[a.action]||'📌'+'</span><div style="flex:1;"><div style="font-weight:600;">'+a.username+'</div><div style="color:var(--text3);font-size:11px;">'+(a.detail||a.action)+'</div></div></div>';});var notifs=(results[1].data||[]).slice(0,5).map(function(n){return '<div style="display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--glass-border);font-size:12px;'+(n.is_read===0?'background:var(--blue-dim);':'')+'"><span>'+(n.type==='dm'?'💬':'📌')+'</span><div style="flex:1;"><div style="font-weight:600;">'+(n.from_username||'')+'</div><div style="color:var(--text3);font-size:11px;">'+n.message+'</div></div></div>';});var all=notifs.concat(acts);if(all.length===0){list.innerHTML='<div style="padding:16px;text-align:center;color:var(--text4);font-size:12px;">لا توجد إشعارات</div>';return;}list.innerHTML=all.join('');}).catch(function(){list.innerHTML='<div style="padding:16px;text-align:center;color:var(--text4);font-size:12px;">خطأ في التحميل</div>';});}
+    function updateNotifCount(){if(!currentUser)return;API.notifications.list().then(function(r){var c=r.unread||0;var dot=document.getElementById('notifDot');if(c>0){dot.style.display='flex';dot.textContent=c>99?'99+':c;}else{dot.style.display='none';}}).catch(function(){});}
+    document.addEventListener('click',function(e){var p=document.getElementById('notifPanel');if(p&&!e.target.closest('.tb-notif')&&!e.target.closest('#notifPanel'))p.style.display='none';});
+  </script>
+</body>
+</html>

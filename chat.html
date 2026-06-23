@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الدردشة — بريق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/main.css">
+  <meta name="theme-color" content="#070b15">
+</head>
+<body>
+  <div class="neon-accent"></div><div class="bg-orb bg-orb-1"></div><div class="bg-orb bg-orb-2"></div><div class="neon-scan"></div>
+  <div class="app">
+    <div class="main-area">
+      <header class="pro-header" id="professionalTopBar">
+        <div class="top-bar-start"><button class="mobile-trigger" onclick="toggleSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button></div>
+        <div class="top-bar-center">
+          <div class="tb-search" id="tbSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.34-4.34"/></svg><input type="text" id="tbSearchInput" placeholder="بحث بالاسم أو الكود..." autocomplete="off"></div>
+          <div class="tb-timestamp" id="tbTimestamp">Last Updated: 1 min ago</div>
+        </div>
+        <div class="top-bar-end">
+          <div class="tb-notif" onclick="toggleNotif()" style="position:relative;cursor:pointer;width:32px;height:32px;display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span id="notifDot" style="position:absolute;top:-1px;right:-1px;min-width:16px;height:16px;border-radius:8px;background:var(--red);display:none;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;padding:0 3px;line-height:16px;"></span></div>
+          <div class="tb-theme" id="themeBtn" onclick="toggleThemeDropdown(event)" title="تغيير الثيم">🌙</div>
+        </div>
+      </header>
+      <div class="main-content" id="page-content">
+        <div class="breadcrumbs"><a href="/">الرئيسية</a> <span class="sep">/</span> <span>الدردشة</span></div>
+        <div class="chat-layout">
+          <div class="chat-sidebar">
+            <div class="chat-sidebar-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>المحادثات</span>
+            </div>
+            <div class="conv-list" id="convList">
+              <div class="conv-loading"><div class="spinner"></div></div>
+            </div>
+          </div>
+          <div class="chat-main">
+            <div class="chat-main-header" id="chatHeader">
+              <div class="chat-header-info">
+                <div class="chat-header-avatar" id="chAvatar">#</div>
+                <div>
+                  <div class="chat-header-name" id="chName">الدردشة العامة</div>
+                  <div class="chat-header-status" id="chStatus">انقر لبدء المحادثة</div>
+                </div>
+              </div>
+              <div class="chat-header-actions" id="chActions" style="display:none;">
+                <button class="btn-icon-sm" onclick="toggleMembers()" title="الأعضاء">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+              <div class="chat-welcome">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <p>اختر محادثة للبدء</p>
+              </div>
+            </div>
+            <div class="chat-input-area" id="chatInputArea" style="display:none;">
+              <input type="text" class="form-input" id="msgInput" placeholder="اكتب رسالة..." autocomplete="off">
+              <button class="btn btn-purple" id="sendBtn" onclick="sendMsg()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+                إرسال
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-overlay" id="membersOverlay" style="display:none;" onclick="toggleMembers()">
+          <div class="modal" onclick="event.stopPropagation()">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+              <h3 style="font-size:15px;font-weight:800;">الأعضاء</h3>
+              <button class="btn-icon-sm" onclick="toggleMembers()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </div>
+            <div id="membersList" style="max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="sidebar" id="sidebar"><a href="/" class="sidebar-logo"><img src="/static/images/logo.png" alt="بريق"><span>بريق</span></a><nav class="sidebar-nav"><a href="/" class="sidebar-link" id="nav-home" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>الرئيسية</a><a href="/leaderboard.html" class="sidebar-link" id="nav-leaderboard" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>المتصدرون</a><a href="/rankings.html" class="sidebar-link" id="nav-rankings" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 15L22 7 12 2z"/><path d="M2 7h20"/><path d="M12 22V7"/></svg>التصنيفات</a><a href="/chat.html" class="sidebar-link" id="nav-chat" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>الدردشة</a><a href="/profile.html" class="sidebar-link" id="nav-profile" onclick="closeSidebar()" style="display:none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>الملف الشخصي</a><a href="/dashboard.html" class="sidebar-link" id="nav-dashboard" onclick="closeSidebar()" style="display:none;" data-admin><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>التحكم</a><div class="sidebar-divider"></div><a href="/create.html" class="sidebar-link" id="nav-create" onclick="closeSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>إنشاء بطولة</a></nav><div class="sidebar-user" id="s-user"><div class="sidebar-user-avatar" id="s-avatar">?</div><div class="sidebar-user-info"><div class="sidebar-user-name" id="s-name">زائر</div><div class="sidebar-user-role" id="s-role"></div></div></div><div style="padding:4px 10px 10px;display:flex;flex-direction:column;gap:2px;" id="s-dropdown"><a href="/login.html" class="sidebar-link" id="s-login" style="font-size:12px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>دخول</a><button class="sidebar-link" id="s-logout" style="font-size:12px;display:none;width:100%;text-align:start;" onclick="handleLogout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>خروج</button></div></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <div class="notif-panel" id="notifPanel"><div class="notif-header">الإشعارات</div><div class="notif-list" id="notifList"><div style="padding:16px;text-align:center;color:var(--text4);font-size:12px;">لا توجد إشعارات</div></div></div>
+  </div>
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="/config.js"></script>
+  <script src="/static/js/supabase-init.js"></script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/auth.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/themes.js"></script>
+  <script>
+    setActiveNav('nav-chat');
+    var activeConv = null;
+    var currentTid = parseInt(new URLSearchParams(window.location.search).get('tid')) || null;
+    var onlineUsers = [];
+    var pingInterval = null;
+    var typingTimer = null;
+    async function pingOnline() { try { await API.users.ping(); } catch {} }
+    async function loadOnline() { try { var r = await API.users.online(); onlineUsers = r.data || []; } catch {} }
+    async function loadConversations() {
+      try {
+        var r = await API.chat.conversations();
+        var convs = r.data || [];
+        var el = document.getElementById('convList');
+        if (convs.length === 0) { el.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text4);font-size:12px;">لا توجد محادثات</div>'; return; }
+        el.innerHTML = convs.map(function(c){
+          var isActive = activeConv && activeConv.type === c.type && activeConv.id === c.id;
+          var icon = c.type === 'tournament' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+          var online = c.partner_id && onlineUsers.indexOf(c.partner_id) !== -1;
+          return '<div class="conv-item' + (isActive ? ' conv-active' : '') + '" onclick="openConv(\''+c.type+'\','+c.id+',\''+(c.title||'').replace(/'/g,"\\'")+'\','+(c.partner_id||'null')+')">' +
+            '<div class="conv-avatar">' + (c.title ? c.title[0].toUpperCase() : '#') + (online ? '<span class="conv-online"></span>' : '') + '</div>' +
+            '<div class="conv-info"><div class="conv-name">' + icon + ' ' + (c.title||'') + '</div>' +
+            '<div class="conv-preview">' + (c.status === 'running' ? 'جارية' : c.status === 'finished' ? 'منتهية' : '') + '</div></div></div>';
+        }).join('');
+      } catch {}
+    }
+    function openConv(type, id, title, partnerId) {
+      activeConv = { type: type, id: id, title: title, partner_id: partnerId };
+      document.getElementById('chName').textContent = title || 'دردشة';
+      document.getElementById('chAvatar').textContent = (title || '#')[0].toUpperCase();
+      document.getElementById('chatInputArea').style.display = 'flex';
+      document.getElementById('chatMessages').className = 'chat-messages';
+      document.getElementById('chActions').style.display = type === 'tournament' ? 'flex' : 'none';
+      document.getElementById('chStatus').textContent = type === 'tournament' ? 'المجموعة' : (onlineUsers.indexOf(partnerId) !== -1 ? 'متصل الآن' : 'غير متصل');
+      loadConversations();
+      loadMessages();
+      startTypingListener();
+    }
+    async function loadMessages() {
+      if (!activeConv) return;
+      try {
+        var msgs;
+        if (activeConv.type === 'tournament') msgs = await API.messages.list(activeConv.id);
+        else msgs = await API.messages.list(null, activeConv.partner_id);
+        var data = msgs.data || [];
+        var el = document.getElementById('chatMessages');
+        if (data.length === 0) { el.innerHTML = '<div class="chat-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="36" height="36"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><p>لا توجد رسائل بعد</p></div>'; return; }
+        el.innerHTML = data.map(function(m){
+          var own = currentUser && m.user_id === currentUser.id;
+          var canDel = currentUser && (currentUser.id === m.user_id || currentUser.role === 'admin');
+          return '<div class="msg ' + (own ? 'msg-own' : 'msg-other') + '" id="msg-' + m.id + '">' +
+            '<div class="msg-avatar" ' + (own ? 'style="order:1;"' : '') + '>' + (m.username||'?')[0] + '</div>' +
+            '<div class="msg-body"><div class="msg-user">' + (own ? '' : (m.username||'')) + '</div>' +
+            '<div class="msg-bubble">' + m.content + '</div>' +
+            '<div class="msg-time">' + formatTime(m.created) + '</div></div>' +
+            (canDel ? '<button class="msg-del" onclick="deleteMsg('+m.id+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>' : '') +
+            '</div>';
+        }).join('');
+        el.scrollTop = el.scrollHeight;
+      } catch {}
+    }
+    async function sendMsg() {
+      var input = document.getElementById('msgInput');
+      var text = input.value.trim();
+      if (!text || !currentUser || !activeConv) return;
+      try {
+        var payload = { content: text };
+        if (activeConv.type === 'tournament') payload.tournament_id = activeConv.id;
+        else payload.receiver_id = activeConv.partner_id;
+        await API.messages.send(payload);
+        input.value = '';
+        loadMessages();
+      } catch (e) { showError(e.message); }
+    }
+    async function deleteMsg(mid) { try { await API.messages.delete(mid); loadMessages(); } catch (e) { showError(e.message); } }
+    var typingTimeout = null;
+    document.getElementById('msgInput').addEventListener('input', function(){
+      if (!activeConv) return;
+      clearTimeout(typingTimeout);
+      var convKey = activeConv.type === 'tournament' ? 't_' + activeConv.id : 'dm_' + activeConv.partner_id;
+      API.chat.typing({ conv_key: convKey });
+      typingTimeout = setTimeout(function(){}, 3000);
+    });
+    function startTypingListener() {
+      clearInterval(typingTimer);
+      if (!activeConv) return;
+      typingTimer = setInterval(async function(){
+        var convKey = activeConv.type === 'tournament' ? 't_' + activeConv.id : 'dm_' + activeConv.partner_id;
+        try {
+          var r = await API.chat.getTyping(convKey);
+          var typing = r.data || {};
+          var count = 0;
+          for (var uid in typing) { if (parseInt(uid) !== (currentUser ? currentUser.id : -1)) count++; }
+          var statusEl = document.getElementById('chStatus');
+          if (count > 0) statusEl.textContent = 'يكتب...';
+          else if (activeConv.partner_id && onlineUsers.indexOf(activeConv.partner_id) !== -1) statusEl.textContent = 'متصل الآن';
+          else statusEl.textContent = activeConv.type === 'tournament' ? 'المجموعة' : 'غير متصل';
+        } catch {}
+      }, 2000);
+    }
+    var membersCache = [];
+    async function toggleMembers() {
+      var overlay = document.getElementById('membersOverlay');
+      if (overlay.style.display === 'block') { overlay.style.display = 'none'; return; }
+      overlay.style.display = 'block';
+      if (!activeConv || activeConv.type !== 'tournament') return;
+      try {
+        var r = await API.tournaments.participants(activeConv.id);
+        var parts = r.data || [];
+        var tR = await API.tournaments.get(activeConv.id);
+        var t = tR.data || {};
+        membersCache = parts;
+        var el = document.getElementById('membersList');
+        el.innerHTML = parts.map(function(p){
+          var online = p.owner_id && onlineUsers.indexOf(p.owner_id) !== -1;
+          var isAdmin = currentUser && (currentUser.role === 'admin' || t.owner_id === currentUser.id);
+          var canMsg = currentUser && p.owner_id && p.owner_id !== currentUser.id;
+          var pName = (p.name || '?');
+          return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--glass-border);font-size:13px;">' +
+            '<div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--blue));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;position:relative;">' + pName[0].toUpperCase() +
+            (online ? '<span style="position:absolute;bottom:0;right:0;width:8px;height:8px;border-radius:50%;background:var(--green);border:2px solid var(--bg);"></span>' : '') +
+            '</div>' +
+            '<div style="flex:1;font-weight:600;">' + pName + '</div>' +
+            (canMsg ? '<button class="btn-icon-sm" onclick="openConv(\'dm\','+(p.owner_id||0)+',\''+pName.replace(/'/g,"\\'")+'\','+(p.owner_id||0)+');setTimeout(function(){toggleMembers();},200);" title="رسالة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>' : '') +
+            (isAdmin && p.owner_id !== currentUser.id ? '<button class="btn-icon-sm" style="color:var(--red);" onclick="kickUser('+activeConv.id+','+(p.owner_id||0)+')" title="طرد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>' : '') +
+            '</div>';
+        }).join('');
+      } catch {}
+    }
+    async function kickUser(tid, uid) {
+      if (!uid || !(await confirmModal('هل تريد طرد هذا العضو؟'))) return;
+      try { await API.kick(tid, uid); showSuccess('تم الطرد'); toggleMembers(); } catch (e) { showError(e.message); }
+    }
+    checkAuth().then(function(u){
+      if(u){ var pl=document.getElementById('nav-profile'); if(pl)pl.style.display='flex'; }
+      if(u&&u.role==='admin'){ var el=document.querySelector('[data-admin]'); if(el)el.style.display='flex'; }
+      if(u){ updateNotifCount(); setInterval(updateNotifCount,10000); }
+      loadConversations();
+      loadOnline();
+      pingOnline();
+      pingInterval = setInterval(function(){ pingOnline(); loadOnline(); }, 15000);
+      if (currentTid) { openConv('tournament', currentTid, 'غرفة #' + currentTid, null); }
+      setInterval(function(){ if (activeConv) loadMessages(); }, 4000);
+    });
+    var lastNotifCount=0;
+    function toggleNotif(){ var p=document.getElementById('notifPanel'); var showing=p.style.display==='block'; if(showing){p.style.display='none';if(currentUser)API.notifications.read();}else{p.style.display='block';loadNotif();updateNotifCount();if(currentUser)API.notifications.read();}}
+    function loadNotif(){var list=document.getElementById('notifList');list.innerHTML='<div class="spinner" style="margin:16px auto;"></div>';Promise.all([API.activities.list(),currentUser?API.notifications.list():{data:[],unread:0}]).then(function(results){var acts=(results[0].data||[]).slice(0,5).map(function(a){var icons={created:'🏆',joined:'👥',started:'🎮',scored:'⚡',finished:'🎉'};return '<div style="display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--glass-border);font-size:12px;"><span>'+icons[a.action]||'📌'+'</span><div style="flex:1;"><div style="font-weight:600;">'+a.username+'</div><div style="color:var(--text3);font-size:11px;">'+(a.detail||a.action)+'</div></div></div>';});var notifs=(results[1].data||[]).slice(0,5).map(function(n){return '<div style="display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--glass-border);font-size:12px;'+(n.is_read===0?'background:var(--blue-dim);':'')+'"><span>'+(n.type==='dm'?'💬':'📌')+'</span><div style="flex:1;"><div style="font-weight:600;">'+(n.from_username||'')+'</div><div style="color:var(--text3);font-size:11px;">'+n.message+'</div></div></div>';});var all=notifs.concat(acts);if(all.length===0){list.innerHTML='<div style="padding:16px;text-align:center;color:var(--text4);font-size:12px;">لا توجد إشعارات</div>';return;}list.innerHTML=all.join('');}).catch(function(){list.innerHTML='<div style="padding:16px;text-align:center;color:var(--text4);font-size:12px;">خطأ في التحميل</div>';});}
+    function updateNotifCount(){if(!currentUser)return;API.notifications.list().then(function(r){var c=r.unread||0;var dot=document.getElementById('notifDot');if(c>0){dot.style.display='flex';dot.textContent=c>99?'99+':c;}else{dot.style.display='none';}}).catch(function(){});}
+    document.addEventListener('click',function(e){var p=document.getElementById('notifPanel');if(p&&!e.target.closest('.tb-notif')&&!e.target.closest('#notifPanel'))p.style.display='none';});
+  </script>
+</body>
+</html>
